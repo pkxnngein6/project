@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Red Menu UI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+    background:#0b0505;
+    font-family:Arial, sans-serif;
+    color:#ddd;
+    display:flex;
+    justify-content:center;
+    padding:20px;
+}
+.panel{
+    width:360px;
+    background:linear-gradient(#140707,#050202);
+    border-radius:18px;
+    padding:20px;
+    box-shadow:0 0 25px #400;
+}
+.row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:14px 0;
+}
+.check{
+    width:28px;
+    height:28px;
+    border-radius:6px;
+    border:2px solid #500;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+}
+.check.active{
+    background:#e11;
+    border-color:#f55;
+}
+.check span{color:white;font-size:18px}
+.section{
+    margin:20px 0 10px;
+    padding:10px;
+    background:linear-gradient(90deg,#5a0000,#200);
+    font-weight:bold;
+}
+.slider{
+    width:100%;
+}
+.value{
+    float:right;
+    color:#aaa;
+    font-size:14px;
+}
+input[type=range]{
+    width:100%;
+}
+</style>
+</head>
+
+<body>
+<div class="panel">
+
+<div class="row">
+<span>Aimbot Visible</span>
+<div class="check active"><span>✓</span></div>
+</div>
+
+<div class="row">
+<span>Enable RAGE Aimbot</span>
+<div class="check"><span>✓</span></div>
+</div>
+
+<div class="row">
+<span>Ignore Knocked</span>
+<div class="check"><span>✓</span></div>
+</div>
+
+<div class="section">MOVEMENT EXPLOITS</div>
+
+<div class="row">
+<span>Drill Machine</span>
+<div class="check"><span>✓</span></div>
+</div>
+
+<div class="row">
+<span>Speed Hack</span>
+<div class="check active"><span>✓</span></div>
+</div>
+
+<div class="row">
+<span>Enemy Pull</span>
+<div class="check active"><span>✓</span></div>
+</div>
+
+<div>
+<span>Pull Distance</span>
+<span class="value" id="dVal">554.000</span>
+<input type="range" min="0" max="1000" value="554" class="slider"
+oninput="dVal.innerText=this.value+'.000'">
+</div>
+
+<br>
+
+<div>
+<span>Pull Strength</span>
+<span class="value" id="sVal">6.828</span>
+<input type="range" min="0" max="10" step="0.001" value="6.828"
+oninput="sVal.innerText=this.value">
+</div>
+
+<br>
+
+<div class="row">
+<span>Prox Telekill</span>
+<div class="check"><span>✓</span></div>
+</div>
+
+</div>
+
+<script>
+document.querySelectorAll(".check").forEach(c=>{
+  c.onclick=()=>c.classList.toggle("active")
+})
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Futuristic Music Button</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    background:#050008;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial, sans-serif;
+}
+.music-btn{
+    width:160px;
+    height:60px;
+    border-radius:40px;
+    background:linear-gradient(135deg,#ff0033,#8b0000);
+    box-shadow:
+      0 0 15px #ff0033,
+      inset 0 0 10px #ff4466;
+    border:none;
+    color:white;
+    font-size:18px;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.music-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 25px #ff3355;
+}
+.music-btn.active{
+    background:linear-gradient(135deg,#00ffff,#0066ff);
+    box-shadow:0 0 20px #00ffff;
+}
+.hidden{
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<button class="music-btn" onclick="toggleMusic()">▶ รันพาแนล</button>
+
+<iframe id="yt"
+class="hidden"
+src="https://www.youtube.com/embed/VHYlgvbEZW8?enablejsapi=1"
+allow="autoplay">
+</iframe>
+
+<script>
+let playing=false;
+const btn=document.querySelector(".music-btn");
+const yt=document.getElementById("yt");
+
+function toggleMusic(){
+  if(!playing){
+    yt.src="https://www.youtube.com/embed/VHYlgvbEZW8?autoplay=1&enablejsapi=1";
+    btn.innerText="⏸ PAUSE";
+    btn.classList.add("active");
+    playing=true;
+  }else{
+    yt.src="";
+    btn.innerText="▶ PLAY";
+    btn.classList.remove("active");
+    playing=false;
+  }
+}
+</script>
+
+</body>
+</html>
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    background:#0a0a14;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+    font-family:Arial, sans-serif;
+}
+
+.discord-btn{
+    background:linear-gradient(135deg,#7289da,#99aaff);
+    border:none;
+    padding:10px 18px;
+    border-radius:30px;
+    color:white;
+    font-size:14px;
+    font-weight:bold;
+    letter-spacing:0.5px;
+    cursor:pointer;
+    box-shadow:
+      0 0 8px #7289da,
+      inset 0 0 12px #48508b;
+    transition:0.25s ease;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+}
+
+.discord-btn:hover{
+    transform:scale(1.08);
+    box-shadow:
+      0 0 14px #99aaff,
+      inset 0 0 16px #5a6bb2;
+}
+
+.discord-btn svg{
+    width:18px;
+    height:18px;
+    margin-right:8px;
+    filter:drop-shadow(0 0 6px #7289da);
+}
+</style>
+</head>
+
+<body>
+
+<a class="discord-btn" href="https://discord.gg/JEwrdKPGBA" target="_blank">
+  <svg viewBox="0 0 245 240">
+    <path fill="white" d="M104.4 104.8c-5.7 0-10.3 5-10.3 11.1s4.6 11.1 10.3 11.1c5.7 0 10.3-5 10.3-11.1s-4.6-11.1-10.3-11.1zm36.2 0c-5.7 0-10.3 5-10.3 11.1s4.6 11.1 10.3 11.1c5.7 0 10.3-5 10.3-11.1s-4.6-11.1-10.3-11.1z"/>
+    <path fill="white" d="M189.5 20h-134C42.9 20 28 35 28 54.7v119.6c0 19.7 14.9 34.7 27.5 34.7h113.1l-5.3-18.5 12.8 11.9 12.1 11.2 21.5 19V54.7c0-19.7-14.9-34.7-28.1-34.7z"/>
+  </svg>
+  เข้าร่วมดิสได้พาแนลก่อนใคร
+</a>
+
+</body>
+</html>
